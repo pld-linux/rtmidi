@@ -1,3 +1,4 @@
+%undefine	_debugsource_packages
 #
 # Conditional build:
 %bcond_without	alsa		# build without ALSA backend
@@ -6,7 +7,7 @@
 Summary:	Common API for realtime MIDI input/output
 Name:		rtmidi
 Version:	3.0.0
-Release:	1
+Release:	2
 License:	MIT
 Group:		Applications
 Source0:	http://www.music.mcgill.ca/~gary/rtmidi/release/%{name}-%{version}.tar.gz
