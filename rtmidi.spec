@@ -6,17 +6,17 @@
 #
 Summary:	Common API for realtime MIDI input/output
 Name:		rtmidi
-Version:	3.0.0
-Release:	2
+Version:	6.1.0
+Release:	1
 License:	MIT
 Group:		Applications
-Source0:	http://www.music.mcgill.ca/~gary/rtmidi/release/%{name}-%{version}.tar.gz
-# Source0-md5:	d22e3a5dee972fa0725c420923f1ce65
-Patch0:		linking.patch
-URL:		http://music.mcgill.ca/%7Egary/rtmidi/
+Source0:	https://github.com/thestk/rtmidi/archive/%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	4fe258d801f261e3e2e2dc1c828e54d1
+URL:		https://www.music.mcgill.ca/~gary/rtmidi/
 %{?with_alsa:BuildRequires:	alsa-lib-devel}
 BuildRequires:	autoconf
 BuildRequires:	automake
+BuildRequires:	doxygen
 %{?with_jack:BuildRequires:	jack-audio-connection-kit-devel}
 BuildRequires:	libtool
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -63,8 +63,6 @@ Statyczna biblioteka %{name}.
 %prep
 %setup -q
 
-%patch -P0 -p1
-
 %build
 #%%{__gettextize}
 %{__libtoolize}
@@ -93,8 +91,8 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc README.md doc/html
-%attr(755,root,root) %{_libdir}/librtmidi.so.4.*
-%ghost %{_libdir}/librtmidi.so.4
+%{_libdir}/librtmidi.so.8.*
+%ghost %{_libdir}/librtmidi.so.8
 
 %files devel
 %defattr(644,root,root,755)
